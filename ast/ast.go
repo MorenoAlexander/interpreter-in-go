@@ -273,9 +273,9 @@ func (fl *FunctionLiteral) String() string {
 	return out.String()
 }
 
-type CallExpression struct  {
-	Token token.Token
-	Function Expression
+type CallExpression struct {
+	Token     token.Token
+	Function  Expression
 	Arguments []Expression
 }
 
@@ -287,7 +287,7 @@ func (ce *CallExpression) String() string {
 	var out bytes.Buffer
 
 	args := []string{}
-	for _,a := range ce.Arguments {
+	for _, a := range ce.Arguments {
 		args = append(args, a.String())
 	}
 

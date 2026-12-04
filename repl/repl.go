@@ -7,6 +7,7 @@ import (
 
 	"github.com/MorenoAlexander/interpreter-in-go/evaluator"
 	"github.com/MorenoAlexander/interpreter-in-go/lexer"
+	"github.com/MorenoAlexander/interpreter-in-go/object"
 	"github.com/MorenoAlexander/interpreter-in-go/parser"
 )
 
@@ -14,6 +15,7 @@ const PROMPT = ">> "
 
 func Start(in io.Reader, out io.Writer) {
 	scanner := bufio.NewScanner(in)
+	env := object.NewEnvironment()
 
 	for {
 		fmt.Fprintf(out, PROMPT)
@@ -33,7 +35,7 @@ func Start(in io.Reader, out io.Writer) {
 			continue
 		}
 
-		evalulated := evaluator.Eval(program)
+		evalulated := evaluator.Eval(program, env)
 		if evalulated != nil {
 			io.WriteString(out, evalulated.Inspect())
 			io.WriteString(out, "\n")
