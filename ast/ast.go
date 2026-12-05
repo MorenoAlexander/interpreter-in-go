@@ -196,6 +196,7 @@ func (c *Boolean) expressionNode() {}
 func (b *Boolean) TokenLiteral() string {
 	return b.Token.Literal
 }
+
 func (b *Boolean) String() string {
 	return b.Token.Literal
 }
@@ -236,6 +237,7 @@ func (bs *BlockStatement) statementNode() {}
 func (bs *BlockStatement) TokenLiteral() string {
 	return bs.Token.Literal
 }
+
 func (bs *BlockStatement) String() string {
 	var out bytes.Buffer
 
@@ -256,6 +258,7 @@ func (fl *FunctionLiteral) expressionNode() {}
 func (fl *FunctionLiteral) TokenLiteral() string {
 	return fl.Token.Literal
 }
+
 func (fl *FunctionLiteral) String() string {
 	var out bytes.Buffer
 
@@ -283,6 +286,7 @@ func (ce *CallExpression) expressionNode() {}
 func (ce *CallExpression) TokenLiteral() string {
 	return ce.Token.Literal
 }
+
 func (ce *CallExpression) String() string {
 	var out bytes.Buffer
 
@@ -297,4 +301,18 @@ func (ce *CallExpression) String() string {
 	out.WriteString(")")
 
 	return out.String()
+}
+
+type StringLiteral struct {
+	Token token.Token
+	Value string
+}
+
+func (sl *StringLiteral) expressionNode() {}
+func (sl *StringLiteral) TokenLiteral() string {
+	return sl.Token.Literal
+}
+
+func (sl *StringLiteral) String() string {
+	return sl.Token.Literal
 }
