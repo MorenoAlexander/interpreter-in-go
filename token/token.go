@@ -13,6 +13,7 @@ const (
 	IDENT   = "IDENT"
 	INT     = "INT"
 	STRING  = "STRING"
+
 	// Operators
 	ASSIGN   = "="
 	PLUS     = "+"
@@ -32,6 +33,8 @@ const (
 	RPAREN    = ")"
 	LBRACE    = "{"
 	RBRACE    = "}"
+	LBRACKET  = "["
+	RBRACKET  = "]"
 
 	// Keywords
 	FUNCTION = "FUNCTION"
