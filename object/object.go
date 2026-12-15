@@ -21,6 +21,7 @@ const (
 	STRING_OBJ       = "STRING"
 	BUILTIN_OBJ      = "BUILTIN"
 	ARRAY_OBJ        = "ARRAY"
+	HASH_OBJ         = "HASH"
 )
 
 type BuiltinFunction func(args ...Object) Object
@@ -169,6 +170,7 @@ type HashKey struct {
 }
 
 func (b *Boolean) HashKey() HashKey {
+	// TODO: We should optimize performance by caching the return values of the HashKey functions
 	var value uint64
 
 	if b.Value {
@@ -181,12 +183,46 @@ func (b *Boolean) HashKey() HashKey {
 }
 
 func (i *Integer) HashKey() HashKey {
+	// TODO: We should optimize performance by caching the return values of the HashKey functions
 	return HashKey{Type: i.Type(), Value: uint64(i.Value)}
 }
 
 func (s *String) HashKey() HashKey {
+	// TODO: We should optimize performance by caching the return values of the HashKey functions
 	h := fnv.New64a()
 	h.Write([]byte(s.Value))
 
 	return HashKey{Type: s.Type(), Value: h.Sum64()}
+}
+
+type HashPair struct {
+	Key   Object
+	Value Object
+}
+
+type Hash struct {
+	Pairs map[HashKey]HashPair
+}
+
+func (h *Hash) Type() ObjectType {
+	return HASH_OBJ
+}
+
+func (h *Hash) Inspect() string {
+	var out bytes.Buffer
+
+	pairs := []string{}
+	for _, pair := range h.Pairs {
+		pairs = append(pairs, fmt.Sprintf("%s: %s", pair.Key.Inspect(), pair.Value.Inspect()))
+	}
+
+	out.WriteString("{")
+	out.WriteString(strings.Join(pairs, ", "))
+	out.WriteString("}")
+
+	return out.String()
+}
+
+type Hashable interface {
+	HashKey() HashKey
 }
